@@ -1,0 +1,159 @@
+Vendored Rust crate copyright information
+=========================================
+
+The addr package vendors Rust crate sources for reproducible offline builds.
+The vendored sources are distributed as src/rust/vendor.tar.xz. Upstream
+license files, notices, and Cargo package metadata are preserved in that
+archive. Complete license texts and copyright notices are also installed
+in RUST-LICENSES, including the MIT license and contributor list from the
+upstream extendr v0.9.0 release.
+
+The following Rust crates are included in the vendored dependency archive:
+
+Package: adler 1.0.2
+License: 0BSD OR MIT OR Apache-2.0
+Authors: Jonas Schievink <jonasschievink@gmail.com>
+
+Package: aho-corasick 1.1.3
+License: Unlicense OR MIT
+Authors: Andrew Gallant <jamslam@gmail.com>
+
+Package: array-init 2.1.0
+License: MIT OR Apache-2.0
+Authors: Manish Goregaokar <manishsmail@gmail.com>; Michal 'vorner' Vaner <vorner@vorner.cz>
+
+Package: bitflags 1.3.2
+License: MIT/Apache-2.0
+Authors: The Rust Project Developers
+
+Package: bstr 0.2.17
+License: MIT OR Apache-2.0
+Authors: Andrew Gallant <jamslam@gmail.com>
+
+Package: bstr 1.10.0
+License: MIT OR Apache-2.0
+Authors: Andrew Gallant <jamslam@gmail.com>
+
+Package: cfg-if 1.0.4
+License: MIT OR Apache-2.0
+Authors: Alex Crichton <alex@alexcrichton.com>
+
+Package: cqdb 0.5.8
+License: MIT
+Authors: messense <messense@icloud.com>
+
+Package: crc32fast 1.5.1
+License: MIT OR Apache-2.0
+Authors: Sam Rijs <srijs@airpost.net>; Alex Crichton <alex@alexcrichton.com>
+
+Package: crfs 0.1.3
+License: MIT
+Authors: messense <messense@icloud.com>
+
+Package: csv 1.3.0
+License: Unlicense/MIT
+Authors: Andrew Gallant <jamslam@gmail.com>
+
+Package: csv-core 0.1.13
+License: Unlicense/MIT
+Authors: Andrew Gallant <jamslam@gmail.com>
+
+Package: extendr-api 0.9.0
+License: MIT
+Authors: The Extendr contributors (see RUST-LICENSES)
+
+Package: extendr-ffi 0.9.0
+License: MIT
+Authors: The Extendr contributors (see RUST-LICENSES)
+
+Package: extendr-macros 0.9.0
+License: MIT
+Authors: The Extendr contributors (see RUST-LICENSES)
+
+Package: flate2 1.0.28
+License: MIT OR Apache-2.0
+Authors: Alex Crichton <alex@alexcrichton.com>; Josh Triplett <josh@joshtriplett.org>
+
+Package: itoa 1.0.9
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: jhash 0.1.1
+License: BSD-3-Clause
+Authors: Keunhong Lee <dlrmsghd@gmail.com>
+
+Package: lazy_static 1.5.0
+License: MIT OR Apache-2.0
+Authors: Marvin Löbel <loebel.marvin@gmail.com>
+
+Package: memchr 2.7.4
+License: Unlicense OR MIT
+Authors: Andrew Gallant <jamslam@gmail.com>; bluss
+
+Package: miniz_oxide 0.7.4
+License: MIT OR Zlib OR Apache-2.0
+Authors: Frommi <daniil.liferenko@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>
+
+Package: once_cell 1.21.4
+License: MIT OR Apache-2.0
+Authors: Aleksey Kladov <aleksey.kladov@gmail.com>
+
+Package: paste 1.0.15
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: proc-macro2 1.0.107
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>; Alex Crichton <alex@alexcrichton.com>
+
+Package: quote 1.0.47
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: readonly 0.2.14
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: regex 1.10.6
+License: MIT OR Apache-2.0
+Authors: The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>
+
+Package: regex-automata 0.1.10
+License: Unlicense/MIT
+Authors: Andrew Gallant <jamslam@gmail.com>
+
+Package: regex-automata 0.4.7
+License: MIT OR Apache-2.0
+Authors: The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>
+
+Package: regex-syntax 0.8.4
+License: MIT OR Apache-2.0
+Authors: The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>
+
+Package: ryu 1.0.15
+License: Apache-2.0 OR BSL-1.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: serde 1.0.210
+License: MIT OR Apache-2.0
+Authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
+
+Package: serde_derive 1.0.210
+License: MIT OR Apache-2.0
+Authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
+
+Package: syn 2.0.119
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: syn 3.0.4
+License: MIT OR Apache-2.0
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: unicode-ident 1.0.12
+License: (MIT OR Apache-2.0) AND Unicode-DFS-2016
+Authors: David Tolnay <dtolnay@gmail.com>
+
+Package: usaddress 0.1.0
+License: Apache-2.0
+Authors: Boyd Johnson johnson.boyd@gmail.com

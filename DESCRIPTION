@@ -1,0 +1,120 @@
+Package: addr
+Title: Clean, Parse, Harmonize, Match, and Locate Messy Real-World US
+        Addresses
+Version: 2.1.0
+Authors@R: 
+    c(person("Cole", "Brokamp", email = "cole@colebrokamp.com", role = c("aut", "cre")),
+      person("Erika", "Manning", role = "aut"),
+      person("Jonas", "Schievink", role = "ctb",
+             comment = "adler Rust crate"),
+      person("Andrew", "Gallant", role = "ctb",
+             comment = "aho-corasick, bstr, csv, csv-core, memchr, regex-automata Rust crates"),
+      person("Manish", "Goregaokar", role = "ctb",
+             comment = "array-init Rust crate"),
+      person("Michal", "Vaner", role = "ctb",
+             comment = "array-init Rust crate"),
+      person("The Rust Project Developers", role = "ctb",
+             comment = "bitflags, lazy_static, regex, regex-automata, regex-syntax Rust crates"),
+      person("Alex", "Crichton", role = "ctb",
+             comment = "cfg-if, crc32fast, flate2, proc-macro2 Rust crates"),
+      person("messense", role = "ctb",
+             comment = "cqdb, crfs Rust crates"),
+      person("Sam", "Rijs", role = "ctb",
+             comment = "crc32fast Rust crate"),
+      person("The Extendr contributors", role = "ctb",
+             comment = "extendr-api, extendr-ffi, extendr-macros Rust crates"),
+      person("Josh", "Triplett", role = "ctb",
+             comment = "flate2 Rust crate"),
+      person("David", "Tolnay", role = "ctb",
+             comment = "itoa, paste, proc-macro2, quote, readonly, ryu, serde, syn, unicode-ident Rust crates"),
+      person("Keunhong", "Lee", role = "ctb",
+             comment = "jhash Rust crate"),
+      person("Marvin", "Loebel", role = "ctb",
+             comment = "lazy_static Rust crate"),
+      person("bluss", role = "ctb",
+             comment = "memchr Rust crate"),
+      person("Frommi", role = "ctb",
+             comment = "miniz_oxide Rust crate"),
+      person("oyvindln", role = "ctb",
+             comment = "miniz_oxide Rust crate"),
+      person("Aleksey", "Kladov", role = "ctb",
+             comment = "once_cell Rust crate"),
+      person("Erick", "Tryzelaar", role = "ctb",
+             comment = "serde, serde_derive Rust crates"),
+      person("Boyd", "Johnson", role = "ctb",
+             comment = "usaddress Rust crate"),
+      person("ANLAB-KAIST", role = "cph", comment = "jhash Rust crate"),
+      person("Unicode, Inc.", role = "cph", comment = "unicode-ident Unicode data"))
+Description: Cleans, parses, standardizes, matches, and locates United States
+    addresses. Uses the bundled 'usaddress' Rust library
+    <https://github.com/boydjohnson/usaddress-rs> to tag address components and
+    construct typed vectors for address numbers, streets, and places. Supports
+    staged exact and fuzzy matching, joins to reference address tables, and
+    address-point matching with the National Address Database. Estimates
+    geographic coordinates by interpolating along Census TIGER/Line street
+    address ranges. Address vectors can be used as data-frame columns with
+    standard R tools.
+URL: https://github.com/geomarker-io/addr/, https://geomarker.io/addr/
+BugReports: https://github.com/geomarker-io/addr/issues/
+License: MIT + file LICENSE
+Copyright: The vendored Rust code is authored by the contributors
+        credited above and is copyright its upstream holders, including
+        Andrew Gallant, the array-init developers, the Rust Project
+        Developers, Alex Crichton, messense, Sam Rijs and contributors,
+        the Extendr contributors, ANLAB-KAIST, Keunhong Lee, Frommi,
+        Unicode, Inc., and Boyd Johnson. Per-crate authorship and
+        licenses are listed in inst/COPYRIGHTS; complete license and
+        copyright notices are preserved in inst/RUST-LICENSES. The
+        Eviction Lab hotspot database is distributed separately under
+        ODC-BY 1.0; see inst/LICENSE.note, inst/DATA-SOURCES, and
+        inst/ODC-BY-1.0.
+Encoding: UTF-8
+Suggests: arrow, dplyr, leaflet, mirai, pkgload, sf, testthat (>=
+        3.2.0), wk, withr
+Imports: digest, nanoparquet, s2, S7, stow (>= 0.3.0), stringdist,
+        tibble, vctrs
+SystemRequirements: Cargo (>= 1.71), rustc (>= 1.71)
+Config/testthat/edition: 3
+Depends: R (>= 4.2.0)
+Config/rextendr/version: 0.4.2
+Collate: 'addr_helpers.R' 'addr_part.R' 'addr.R'
+        'addr_fuzzy_left_join.R' 'addr_left_join.R' 'addr_match.R'
+        'addr_part_match.R' 'addr_tag_maps.R' 'addr_vectors.R'
+        'as_addr.R' 'clean.R' 'county_fips.R' 'data.R'
+        'data_management.R' 'extendr-wrappers.R' 'fuzzy_match.R'
+        'geocode.R' 'nad.R' 'phonetic_street_key.R' 'place_zip.R'
+        'taf.R' 'tag_usaddress.R' 'tiger.R' 'zzz.R'
+Config/roxygen2/version: 8.1.1
+NeedsCompilation: yes
+Packaged: 2026-11-19 12:42:29 UTC; runner
+Author: Cole Brokamp [aut, cre],
+  Erika Manning [aut],
+  Jonas Schievink [ctb] (adler Rust crate),
+  Andrew Gallant [ctb] (aho-corasick, bstr, csv, csv-core, memchr,
+    regex-automata Rust crates),
+  Manish Goregaokar [ctb] (array-init Rust crate),
+  Michal Vaner [ctb] (array-init Rust crate),
+  The Rust Project Developers [ctb] (bitflags, lazy_static, regex,
+    regex-automata, regex-syntax Rust crates),
+  Alex Crichton [ctb] (cfg-if, crc32fast, flate2, proc-macro2 Rust
+    crates),
+  messense [ctb] (cqdb, crfs Rust crates),
+  Sam Rijs [ctb] (crc32fast Rust crate),
+  The Extendr contributors [ctb] (extendr-api, extendr-ffi,
+    extendr-macros Rust crates),
+  Josh Triplett [ctb] (flate2 Rust crate),
+  David Tolnay [ctb] (itoa, paste, proc-macro2, quote, readonly, ryu,
+    serde, syn, unicode-ident Rust crates),
+  Keunhong Lee [ctb] (jhash Rust crate),
+  Marvin Loebel [ctb] (lazy_static Rust crate),
+  bluss [ctb] (memchr Rust crate),
+  Frommi [ctb] (miniz_oxide Rust crate),
+  oyvindln [ctb] (miniz_oxide Rust crate),
+  Aleksey Kladov [ctb] (once_cell Rust crate),
+  Erick Tryzelaar [ctb] (serde, serde_derive Rust crates),
+  Boyd Johnson [ctb] (usaddress Rust crate),
+  ANLAB-KAIST [cph] (jhash Rust crate),
+  Unicode, Inc. [cph] (unicode-ident Unicode data)
+Maintainer: Cole Brokamp <cole@colebrokamp.com>
+Repository: CRAN
+Date/Publication: 2026-12-12 11:20:19 UTC

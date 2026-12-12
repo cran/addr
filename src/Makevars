@@ -1,0 +1,41 @@
+TARGET_DIR = ./rust/target
+LIBDIR = $(TARGET_DIR)/release
+STATLIB = $(LIBDIR)/libaddr.a
+PKG_LIBS = -L$(LIBDIR) -laddr
+CARGOTMP = $(CURDIR)/rust/cargo-home
+VENDOR_ARCHIVE = ./rust/vendor.tar.xz
+VENDOR_DIR = ./rust/vendor
+CARGO_CONFIG_DIR = ./rust/.cargo
+CARGO_CONFIG = $(CARGO_CONFIG_DIR)/config.toml
+CARGO_CONFIG_TEMPLATE = ./rust/cargo-vendor-config.toml
+
+all: $(SHLIB) rust_clean
+
+.PHONY: all rust_clean clean
+
+$(SHLIB): $(STATLIB)
+
+$(STATLIB): $(VENDOR_DIR)
+	rm -Rf $(CARGO_CONFIG_DIR)
+	mkdir -p $(CARGO_CONFIG_DIR)
+	cp $(CARGO_CONFIG_TEMPLATE) $(CARGO_CONFIG)
+	# In some environments, ~/.cargo/bin might not be included in PATH, so we need
+	# to set it here to ensure cargo can be invoked. It is appended to PATH and
+	# therefore is only used if cargo is absent from the user's PATH.
+	export CARGO_HOME=$(CARGOTMP) && \
+		export PATH="$(PATH):$(HOME)/.cargo/bin" && \
+		cd ./rust && \
+		cargo build --locked --offline -j 2 --lib --release --target-dir ./target
+	rm -Rf $(CARGOTMP) $(CARGO_CONFIG_DIR) $(LIBDIR)/build
+
+$(VENDOR_DIR): $(VENDOR_ARCHIVE)
+	rm -Rf $(VENDOR_DIR)
+	tar -xJf $(VENDOR_ARCHIVE) -C ./rust
+
+# Match extendr's release-build cleanup after the shared library is linked.
+# Retain Makevars and C objects for R's compiled-code checks.
+rust_clean: $(SHLIB)
+	rm -Rf $(TARGET_DIR) $(VENDOR_DIR) $(CARGOTMP) $(CARGO_CONFIG_DIR)
+
+clean:
+	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS) rust/target rust/vendor rust/cargo-home rust/.cargo
